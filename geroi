@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Пономари</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: gray;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    .side-img {
+        position: fixed;
+        top: 0;
+        width: 200px;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .left { left: 0; }
+    .right { right: 0; }
+
+    .center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        background: black;
+        color: white;
+        cursor: pointer;
+        border-radius: 10px;
+    }
+
+    button:hover {
+        background: #333;
+    }
+
+    /* дождь */
+    .rain {
+        position: fixed;
+        width: 2px;
+        height: 15px;
+        background: rgba(255,255,255,0.3);
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to { transform: translateY(100vh); }
+    }
+</style>
+</head>
+<body>
+
+<img src="https://i.postimg.cc/SNshDdHX/photo-2026-04-02-21-56-36.jpg" class="side-img left">
+<img src="https://i.postimg.cc/SNshDdHX/photo-2026-04-02-21-56-36.jpg" class="side-img right">
+
+<div class="center">
+    <h1>пономари друг друга не предают ❤️‍🩹</h1>
+    <button onclick="go()">/will</button>
+</div>
+
+<script>
+function go() {
+    window.open("https://t.me/addstickers/VladPonomar", "_blank");
+}
+
+// генерация дождя
+for (let i = 0; i < 100; i++) {
+    let rain = document.createElement("div");
+    rain.classList.add("rain");
+    rain.style.left = Math.random() * window.innerWidth + "px";
+    rain.style.animationDuration = (Math.random() * 1 + 0.5) + "s";
+    rain.style.opacity = Math.random();
+    document.body.appendChild(rain);
+}
+</script>
+
+</body>
+</html>
